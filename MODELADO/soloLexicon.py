@@ -51,8 +51,8 @@ def limpiar_texto(texto):
     return ' '.join(tokens)
 
 # Cargar datos
-df_reviews = pd.read_excel("reviews_test.xlsx")
-df_lexicon = pd.read_excel("Lexicon.xlsx", sheet_name="lexiconv2_lematizado")
+df_reviews = pd.read_excel("MODELADO/reviews_test.xlsx")
+df_lexicon = pd.read_excel("LEXICON/Lexicon.xlsx", sheet_name="lexiconv2_lematizado")
 
 # Preprocesar léxico y reseñas
 df_reviews['review_clean'] = df_reviews['review'].progress_apply(limpiar_texto)

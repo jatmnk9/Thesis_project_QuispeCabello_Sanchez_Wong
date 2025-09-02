@@ -8,7 +8,7 @@ from sklearn.metrics import classification_report
 tqdm.pandas()
 
 # Cargar datos
-df_reviews = pd.read_excel("reviews_test.xlsx")
+df_reviews = pd.read_excel("MODELADO/reviews_test.xlsx")
 
 # Preprocesamiento mínimo para VADER (solo limpia URLs y menciones)
 def preprocesar_texto(texto):
