@@ -158,22 +158,8 @@ def scrape_reviews(category, urls):
 
 if __name__ == "__main__":
     categories = {
-        "aseguradoras": [
-            "https://maps.app.goo.gl/EKpzujEPhRR24y6F8",
-            "https://maps.app.goo.gl/XbPNC7MvwhfNr3rHA",
-            "https://maps.app.goo.gl/DNVNrnFvkvZXjA24A",
-            "https://maps.app.goo.gl/2eUiG3sn29bjhhWT8",
-            "https://maps.app.goo.gl/qa4bg1yWxpgmhFcq8",
-            "https://maps.app.goo.gl/tBFLcrEQHdjGSXeTA",
-            "https://maps.app.goo.gl/iUpP2zbDAeAw5cen8",
-            "https://maps.app.goo.gl/UQ55ZY6Ghz2C6vUp8",
-            "https://maps.app.goo.gl/dFv3YaqzmdWTHQYx7",
-            "https://maps.app.goo.gl/MSpm8F9cKej5Vujs5",
-            "https://maps.app.goo.gl/u121ebBen7PeFY5j8",
-            "https://maps.app.goo.gl/VQorVKotXQ2h6ThP7",
-            "https://maps.app.goo.gl/fzmUKjucXZU1NrQS7",
-            "https://maps.app.goo.gl/HS8CqNDHtKWZ2hpB9",
-            "https://maps.app.goo.gl/ZaxdsjDi1xtwGfS56"
+        "Maprfre_Santiago_Surco": [
+            "https://maps.app.goo.gl/BXgXGhcpcoNQbk91A"
         ]
     }
 
