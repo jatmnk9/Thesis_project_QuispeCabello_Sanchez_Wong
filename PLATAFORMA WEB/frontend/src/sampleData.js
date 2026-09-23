@@ -1,5 +1,14 @@
-// Datos de ejemplo y presets representativos para el modo demostración
+// frontend/src/sampleData.js
+import demoPlots from './generated_demo_plots.json';
+
 export const PRESET_URLS = [
+  {
+    name: "La Positiva Seguros - Sede Los Olivos",
+    shortName: "La Positiva Olivos",
+    badge: "Ficha en Vivo",
+    url: "https://maps.app.goo.gl/RXCfSWYzNxvUxxfh6",
+    description: "Evaluación de opiniones sobre atención presencial y servicios de aseguramiento."
+  },
   {
     name: "Mapfre Perú - Sede Santiago de Surco",
     shortName: "Mapfre Surco",
@@ -20,13 +29,6 @@ export const PRESET_URLS = [
     badge: "Sede Corporativa",
     url: "https://maps.google.com/?cid=98765432109876543210",
     description: "Calificaciones de cartas de garantía y canales digitales."
-  },
-  {
-    name: "Interseguro - Sede Lima Centro",
-    shortName: "Interseguro",
-    badge: "Oficina Comercial",
-    url: "https://maps.google.com/?cid=11223344556677889900",
-    description: "Reseñas de rentas vitalicias y pólizas de vida."
   }
 ];
 
@@ -97,29 +99,40 @@ export const DEMO_RESULTS = {
   status: "success",
   is_demo: true,
   entity_name: "Mapfre Perú - Sede Santiago de Surco",
-  total_reviews: 73,
+  analyzed_url: "https://maps.app.goo.gl/BXgXGhcpcoNQbk91A",
+  extraction_date: "Septiembre 2026",
+  total_reviews: 57,
   average_rating: 3.9,
   satisfaction_score: 74,
   agreement_rate: 88,
+  executive_brief: {
+    title: "Síntesis Ejecutiva: Comparativa LSEPE vs. BETO en Reseñas de Clientes",
+    summary: "Evaluación comparativa central de la tesis entre el Modelo Léxico Especializado (LSEPE) y el Transformer Bidireccional (BETO). La concordancia inter-modelo alcanza el 88%, corroborando una percepción predominantemente positiva en la calidad presencial y coberturas, frente a fricciones focalizadas en tiempos de liquidación de reembolsos.",
+    pillars: [
+      {
+        title: "Percepción Positiva (63%)",
+        desc: "Sólida valoración del trato profesional en agencia, rapidez en cartas de garantía médica y respaldo en siniestros vehiculares."
+      },
+      {
+        title: "Puntos Críticos (23%)",
+        desc: "Fricciones concentradas en tiempos de espera para desembolsos ambulatorios e intermitencias en canales telefónicos."
+      },
+      {
+        title: "Consenso Metodológico (88%)",
+        desc: "Ambos modelos coinciden en la polaridad dominante, con BETO logrando mayor precisión en oraciones compuestas y LSEPE aportando trazabilidad emocional granular (ira, alegría, tristeza)."
+      }
+    ]
+  },
   sentiment_summary: {
-    positive: 46,
+    positive: 36,
     positive_pct: 63,
-    neutral: 10,
+    neutral: 8,
     neutral_pct: 14,
-    negative: 17,
+    negative: 13,
     negative_pct: 23
   },
-  dimensions: [
-    { name: "Atención Presencial y Asesoría", score: 84, status: "Alta Satisfacción" },
-    { name: "Cobertura y Red Médica / Clínicas", score: 76, status: "Favorable" },
-    { name: "Portal Digital y Gestión de Trámites", score: 62, status: "Aceptable" },
-    { name: "Tiempos de Liquidación y Reembolsos", score: 51, status: "Área Crítica" }
-  ],
-  emotions: [
-    { name: "Confianza / Satisfacción", pct: 62, color: "#10b981" },
-    { name: "Neutralidad / Consultas", pct: 15, color: "#f59e0b" },
-    { name: "Inconformidad / Tiempos de Espera", pct: 23, color: "#f43f5e" }
-  ],
+  lexicon_plots: demoPlots.lexicon_plots,
+  beto_plots: demoPlots.beto_plots,
   lexicon_analysis: DEMO_REVIEWS,
   beto_analysis: DEMO_REVIEWS
 };

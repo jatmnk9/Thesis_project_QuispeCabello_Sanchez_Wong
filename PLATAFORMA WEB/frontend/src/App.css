@@ -1088,6 +1088,82 @@ body {
 }
 
 /* ==========================================================================
+   Thesis Core Comparative Visuals: LSEPE vs BETO (Side by Side)
+   ========================================================================== */
+.thesis-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+}
+
+.thesis-column-card {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.thesis-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(35, 50, 70, 0.6);
+}
+
+.thesis-column-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.thesis-plots-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.thesis-plot-frame {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.thesis-plot-frame:hover {
+  transform: scale(1.015);
+}
+
+.thesis-plot-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.thesis-plot-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: center;
+  padding: 4px 0 2px 0;
+}
+
+/* ==========================================================================
    Referential Report Dashboard Styles
    ========================================================================== */
 .referential-grid {
@@ -1254,6 +1330,675 @@ body {
   justify-content: space-between;
   font-size: 0.88rem;
   color: var(--accent);
+}
+
+/* ==========================================================================
+   Executive Report Dedicated Page Styles
+   ========================================================================== */
+.executive-report-view {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 80px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.report-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.report-header-card {
+  background: linear-gradient(135deg, rgba(16, 24, 38, 0.95), rgba(11, 17, 26, 0.95));
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.report-header-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-gradient);
+}
+
+.report-entity-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.report-entity-subtitle {
+  font-size: 0.96rem;
+  color: var(--muted-light);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brief-callout-box {
+  background: rgba(14, 22, 34, 0.85);
+  border: 1px solid rgba(76, 201, 240, 0.25);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.brief-callout-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-2);
+}
+
+.brief-headline {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.brief-summary-text {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.brief-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.brief-pillar-card {
+  background: rgba(10, 16, 25, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brief-pillar-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.brief-pillar-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.strengths-risks-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.factor-card {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.factor-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.factor-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.factor-item {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Thesis Core Comparative Visuals (LSEPE vs BETO Side-by-Side)
+   ========================================================================== */
+.report-search-card {
+  background: #090f17;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-search-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.report-search-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.report-search-input-wrapper {
+  flex: 1;
+}
+
+.report-search-input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #050a10;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.15);
+}
+
+.report-search-subtext {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.thesis-comparison-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.thesis-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.thesis-column-card {
+  background: #080d16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px 22px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.thesis-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+}
+
+.thesis-column-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.thesis-review-count {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.thesis-plots-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  align-items: start;
+}
+
+.thesis-single-plot {
+  width: calc(50% - 8px);
+  max-width: calc(50% - 8px);
+}
+
+.thesis-plot-frame {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.thesis-plot-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  display: block;
+}
+
+.thesis-plot-caption {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  font-family: inherit;
+  font-weight: 500;
+  padding-left: 2px;
+}
+
+.thesis-plot-frame.zoomable {
+  cursor: zoom-in;
+  transition: transform 0.18s ease;
+}
+
+.thesis-plot-frame.zoomable:hover img {
+  box-shadow: 0 8px 24px rgba(76, 201, 240, 0.35);
+  transform: translateY(-2px);
+}
+
+.thesis-plot-caption {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  font-family: inherit;
+  font-weight: 500;
+  padding-left: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.zoom-hint {
+  font-size: 0.72rem;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Friendly UX / CX Loading Overlay
+   ========================================================================== */
+.cx-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 9, 15, 0.88);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease forwards;
+}
+
+.cx-loading-card {
+  background: #09111c;
+  border: 1px solid rgba(76, 201, 240, 0.3);
+  border-radius: 20px;
+  max-width: 520px;
+  width: 100%;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(76, 201, 240, 0.15);
+  text-align: center;
+}
+
+.cx-loading-pulse-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(76, 201, 240, 0.1);
+  position: relative;
+}
+
+.cx-loading-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(76, 201, 240, 0.3);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+.cx-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(76, 201, 240, 0.25);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.cx-loading-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cx-loading-badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.cx-loading-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.cx-loading-subtitle {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cx-loading-stepper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  background: rgba(14, 21, 31, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cx-step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.cx-step-item.active {
+  opacity: 1;
+}
+
+.cx-step-item.completed {
+  opacity: 0.85;
+}
+
+.cx-step-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cx-step-item.active .cx-step-icon {
+  background: var(--accent);
+  color: #050a10;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.cx-step-item.completed .cx-step-icon {
+  background: var(--pos);
+  color: #050a10;
+}
+
+.cx-step-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.cx-step-text strong {
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+
+.cx-step-text span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.cx-loading-footer {
+  font-size: 0.8rem;
+  color: var(--muted-light);
+}
+
+.cx-loading-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Lightbox Modal for Enlarged Plots
+   ========================================================================== */
+.plot-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 12, 0.88);
+  backdrop-filter: blur(12px);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.plot-zoom-modal {
+  background: #080d16;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  max-width: 92vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  animation: scaleUp 0.2s ease forwards;
+}
+
+.plot-zoom-header {
+  padding: 14px 20px;
+  background: rgba(14, 21, 31, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plot-zoom-title-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plot-zoom-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.plot-zoom-caption-badge {
+  font-size: 0.76rem;
+  background: rgba(76, 201, 240, 0.15);
+  color: var(--accent);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.plot-zoom-close-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.8rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+  transition: color 0.15s ease;
+}
+
+.plot-zoom-close-btn:hover {
+  color: #ffffff;
+}
+
+.plot-zoom-body {
+  padding: 16px;
+  background: #050a10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.plot-zoom-image {
+  max-width: 86vw;
+  max-height: 75vh;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.plot-zoom-footer {
+  padding: 10px 20px;
+  background: rgba(14, 21, 31, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1200px) {
+  .thesis-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .thesis-plots-row {
+    grid-template-columns: 1fr;
+  }
+  .thesis-single-plot {
+    width: 100%;
+    max-width: 100%;
+  }
+  .report-search-form {
+    flex-direction: column;
+  }
+  .report-search-form .btn {
+    width: 100%;
+  }
+}
+
+/* Print styles for Clean PDF generation */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .site-header, .site-footer, .report-nav-bar, .tabs-bar button, .btn {
+    display: none !important;
+  }
+  .executive-report-view {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .report-header-card, .ref-card, .brief-callout-box, .factor-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: none !important;
+  }
+  .report-entity-title, .brief-headline, .ref-card-title, .factor-card-title {
+    color: #111827 !important;
+  }
+  .brief-summary-text, .score-meta-desc, .factor-item {
+    color: #4b5563 !important;
+  }
 }
 
 /* ==========================================================================

@@ -76,7 +76,15 @@ def analyze_with_lexicon(reviews_df):
         reviews_df = pd.read_excel(reviews_df)
 
     # Cargar léxico
-    df_lexicon = pd.read_excel("Lexicon.xlsx", sheet_name="lexiconv2_lematizado")
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    lexicon_candidates = [
+        "Lexicon.xlsx",
+        os.path.join(current_dir, "Lexicon.xlsx"),
+        os.path.join(os.path.dirname(current_dir), "Lexicon.xlsx"),
+        os.path.join(os.path.dirname(os.path.dirname(current_dir)), "Lexicon_final.xlsx")
+    ]
+    lexicon_file = next((p for p in lexicon_candidates if os.path.exists(p)), "Lexicon.xlsx")
+    df_lexicon = pd.read_excel(lexicon_file, sheet_name="lexiconv2_lematizado")
     df_lexicon['Text'] = df_lexicon['Text'].astype(str).str.lower()
     lexicon_entries = df_lexicon.to_dict(orient='records')
     
@@ -97,7 +105,7 @@ def analyze_with_lexicon(reviews_df):
 
     reviews_df['prediccion_lexicon'] = reviews_df.apply(clasificar_por_emociones, axis=1)
     
-    return reviews_df[['review', 'reseña_limpia', 'anger', 'joy', 'sadness', 'prediccion_lexicon']]
+    return reviews_df
 
 def generate_lexicon_plots(df_reviews):
     """

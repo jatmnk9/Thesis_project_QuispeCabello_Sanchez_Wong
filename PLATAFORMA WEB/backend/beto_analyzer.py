@@ -104,7 +104,7 @@ def analyze_with_beto(reviews_df):
 
     reviews_df['review_clean'] = reviews_df['review'].astype(str).str.strip()
     reviews_df['review_preprocessed'] = reviews_df['review_clean'].apply(preprocess_spanish)
-    print("🔍 Analizando reseñas con BETO...")
+    print("[BETO] Analizando reseñas con BETO...")
     reviews_df['prediccion_beto'] = reviews_df['review_preprocessed'].progress_apply(_clasificar_con_beto)
     
     # Mapeo de etiquetas
@@ -115,7 +115,7 @@ def analyze_with_beto(reviews_df):
     }
     reviews_df['prediccion_beto'] = reviews_df['prediccion_beto'].map(label_map).fillna(reviews_df['prediccion_beto'])
     
-    return reviews_df[['review', 'review_clean', 'review_preprocessed', 'prediccion_beto']]
+    return reviews_df
 
 def generate_beto_plots(df_reviews):
     """
